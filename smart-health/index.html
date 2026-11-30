@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="LongShot learns query-aware embedding spaces for long-tailed image search in multimodal retrieval-augmented generation, with the NicoPRISM dataset and the NicoPRISM-VQA weak-key benchmark.">
+  <meta name="keywords" content="LongShot, NicoPRISM, NicoPRISM-VQA, multimodal RAG, long-tail retrieval, hypergraph RAG, tobacco surveillance">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LongShot: Query-Aware Embedding Spaces for Long-Tailed Image Search in Multimodal RAG</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <!-- <link rel="icon" href="./static/images/favicon.png"> -->
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+  <!-- ============================================================ HERO -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">LongShot: Query-Aware Embedding Spaces for Long-Tailed Image
+              Search in Multimodal Retrieval-Augmented Generation</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Manuel Serna-Aguilera<sup>1,3</sup>,</span>
+              <span class="author-block">Thanh-Dat Truong<sup>1,3</sup>,</span>
+              <span class="author-block">Mercy Irungu<sup>2</sup>,</span>
+              <span class="author-block">Hudson Neal Trice<sup>1,3</sup>,</span>
+              <span class="author-block">Page Dobbs<sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://engineering.uark.edu/electrical-engineering-computer-science/electrical-engineering-faculty/uid/khoaluu/name/Khoa+Luu/">Khoa
+                  Luu</a><sup>1,3</sup>
+              </span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Department of Electrical Engineering and Computer Science, University of Arkansas,</span>
+              <span class="author-block"><sup>2</sup>Fay W. Boozman College of Public Health, University of Arkansas for Medical Sciences,</span>
+              <span class="author-block"><sup>3</sup>CVIU Lab, University of Arkansas</span>
+            </div>
+
+            <div class="journal-status-banner" aria-label="Publication status">
+              <span class="journal-status-pill">Preprint</span>
+              <span class="journal-status-text">2026</span>
+            </div>
+            <p>
+              <a class="mono-link" href="https://uark-cviu.github.io" target="_blank">https://uark-cviu.github.io/</a>
+            </p>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark is-pending">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                    <span class="pending-tag">soon</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark is-pending">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                    <span class="pending-tag">soon</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark is-pending">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>NicoPRISM</span>
+                    <span class="pending-tag">soon</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-quote-right"></i></span>
+                    <span>BibTeX</span>
+                  </a>
+                </span>
+              </div>
+              <p class="conference-author-note">Code, pretrained model, and dataset will be published to the research community.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="teaser-wrap">
+    <img src="static/images/teaser.jpg" class="hero-figure"
+      alt="Weak-key VQA with LongShot: the long tail of product images, the failure case of the best current method, where Head information dominates, and LongShot's query-aware space and scoring">
+    <figcaption class="teaser-caption">
+      <strong>Weak-key VQA.</strong> The query image identifies a sparsely represented product, but not the requested
+      answer. The best current method retrieves records similar to the query image, whereas
+      <strong>LongShot</strong> retrieves records that answer the question.
+    </figcaption>
+  </figure>
+
+  <!-- ============================================================ ABSTRACT -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              With the rapid innovation of tobacco and nicotine products, public health surveillance must identify
+              sparsely represented products in long-tailed collections of images, product records, and documents, and
+              retrieve corresponding evidence. In this work, we address weak-key scenarios, where the query image
+              identifies the product but carries little information about the answer, which resides in other index
+              records, <em>e.g.</em>, nicotine strength. Retrieval-augmented generation (RAG) fits this setting, yet
+              off-the-shelf multimodal retrieval ranks evidence by counts, <em>i.e.</em>, of images, records, and graph
+              incidences, rather than by what the question asks.
+            </p>
+            <p>
+              First, products with more images win in identification and fill the context, and image similarity
+              selects a product's records irrespective of the requested attribute. Second, cross-product matching
+              trades fairness for precision, under-returning tail products, <em>i.e.</em>, those with few images.
+              Lastly, hypergraph expansion ranks facts by entity degree, favoring generic entities over the product's
+              own. Thus, we propose <strong>LongShot</strong>, which keeps the encoders and generator off-the-shelf and
+              learns embedding spaces only where off-the-shelf similarity cannot express what a weak-key question asks.
+              LongShot allocates context per product, ranks a product's records by the question, aligns attribute
+              embeddings across products using product-balanced value sets and size-neutral pooling, and replaces
+              degree with a learned fact key in hypergraph expansion, training lightweight heads on the indexed corpus
+              alone.
+            </p>
+            <p>
+              We also introduce <strong>NicoPRISM</strong>, a collection of 161,563 images of 292 products and 720
+              documents, with a benchmark of weak-key questions. On its test split, LongShot grounds more answers than
+              any baseline, both within the pictured product and across products.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ VIDEOS -->
+  <section class="section" id="in-action">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">LongShot in Action</h2>
+      <p class="section-lede">
+        Each example shows the query (image and question), the eight records that each method puts in front of the
+        generator, and the response. A correct answer only counts as <em>grounded</em> when a retrieved record states it.
+      </p>
+
+      <!-- [VIDEOS] Restore this block, and remove the static figures below, once static/videos/*.mp4 exist.
+      <div class="columns is-centered is-multiline">
+        <div class="column is-11">
+          <div class="video-card">
+            <div class="video-label"><span class="video-kind">Own-product</span> Grounded accuracy (G-Acc)</div>
+            <video poster="./static/images/qual_own_poster.jpg" id="video-own" controls muted loop playsinline
+              preload="none" width="100%">
+              <source src="./static/videos/own_product.mp4" type="video/mp4">
+            </video>
+            <p class="video-note">
+              JUUL (Mid): <em>which nicotine strength is listed, 20&nbsp;mg or 2.4%?</em> Both methods answer
+              2.4%, but none of the Baseline's records states it.
+            </p>
+          </div>
+        </div>
+        <div class="column is-11">
+          <div class="video-card">
+            <div class="video-label"><span class="video-kind">Cross-product</span> Grounded set recall (G-SetR)</div>
+            <video poster="./static/images/qual_cross_poster.jpg" id="video-cross" controls muted loop playsinline
+              preload="none" width="100%">
+              <source src="./static/videos/cross_product.mp4" type="video/mp4">
+            </video>
+            <p class="video-note">
+              Goldos (Tail), Watermelon Ice: <em>which other pouch brands share this flavor?</em> The Baseline names
+              one grounded answer brand of three; LongShot names three, each with a record that states the flavor.
+            </p>
+          </div>
+        </div>
+      </div>
+      [/VIDEOS] -->
+
+      <!-- Static qualitative figures (supplementary Figs. 9 and 10) until the videos are ready.
+           In the figures, "HG-Vis" is the best current method. -->
+      <div class="qual-static">
+        <figure class="video-card">
+          <div class="video-label"><span class="video-kind">Own-product</span> Grounded accuracy (G-Acc)</div>
+          <img src="./static/images/qual_own_poster.jpg"
+            alt="Own-product example: the JUUL query, the eight records retrieved by the best current method (HG-Vis) and by LongShot, and both responses">
+          <figcaption class="video-note">
+            JUUL (Mid): <em>which nicotine strength is listed, 20&nbsp;mg or 2.4%?</em> Both methods answer 2.4%, but
+            none of the records kept by the best current method (HG-Vis) states it.
+          </figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-label"><span class="video-kind">Cross-product</span> Grounded set recall (G-SetR)</div>
+          <img src="./static/images/qual_cross_poster.jpg"
+            alt="Cross-product example: the Goldos query, the eight records retrieved by the best current method (HG-Vis) and by LongShot, and both responses">
+          <figcaption class="video-note">
+            Goldos (Tail), Watermelon Ice: <em>which other pouch brands share this flavor?</em> The best current method
+            names one grounded answer brand of three, and LongShot names three, each with a record that states the
+            flavor.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="reasoning-compare">
+        <div class="reason-col">
+          <div class="reason-head is-template">Best current method</div>
+          <div class="reason-body">
+            <p class="reason-span">Keeps the records most similar to the query <em>image</em>. Large Head products
+              (Marlboro, Elf Bar, Vuse) take slots, and the records it keeps do not state the asked strength. The
+              answer is correct but unsupported.</p>
+            <p class="reason-meta">Acc <span class="mk-ok">&#10003;</span> &nbsp; EvR <span class="mk-bad">&#10007;</span>
+              &nbsp;&rArr;&nbsp; <strong>G-Acc <span class="mk-bad">&#10007;</span></strong></p>
+          </div>
+        </div>
+        <div class="reason-col">
+          <div class="reason-head is-grounded">LongShot</div>
+          <div class="reason-body">
+            <p class="reason-span">Gives the identified product seven of the eight slots and ranks its records by the
+              <em>question</em>, so a record that states 2.4% reaches the generator. The answer is correct and grounded.</p>
+            <p class="reason-meta">Acc <span class="mk-ok">&#10003;</span> &nbsp; EvR <span class="mk-ok">&#10003;</span>
+              &nbsp;&rArr;&nbsp; <strong>G-Acc <span class="mk-ok">&#10003;</span></strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAILURE CASES -->
+  <section class="section" id="failures">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Three Failure Cases of Off-the-Shelf Retrieval</h2>
+      <p class="section-lede">
+        Current multimodal RAG methods retrieve and rank evidence by how many image records, document passages, graph,
+        or hypergraph links a product has, rather than by what the question asks for.
+      </p>
+
+      <div class="fail-grid">
+        <div class="fail-card">
+          <div class="fail-tag">F1</div>
+          <h3 class="fail-title">Evidence Selection is Blind to the Query</h3>
+          <div class="fail-stat"><span class="qf-num">~85%</span><span class="qf-lab">of misidentified long-tail queries
+              retrieve head product information instead</span></div>
+        </div>
+        <div class="fail-card">
+          <div class="fail-tag">F2</div>
+          <h3 class="fail-title">No Off-the-Shelf Scorer is Both Precise and Fair</h3>
+          <div class="fail-stat"><span class="qf-num">0.33&times;</span><span class="qf-lab">the fair share of long-tail
+              products returned by the most precise off-the-shelf scorer</span></div>
+        </div>
+        <div class="fail-card">
+          <div class="fail-tag">F3</div>
+          <h3 class="fail-title">Representation Completeness is Not Retrievability</h3>
+          <div class="fail-stat"><span class="qf-num">0.035</span><span class="qf-lab">of answer facts reached by hypergraph
+              expansion rank in its first 40 facts under degree ranking</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ METHOD -->
+  <section class="section" id="method">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">The LongShot Framework</h2>
+      <img src="static/images/method.png" class="pia-figure method-figure"
+        alt="LongShot framework: limits of HyperGraphRAG, the three learned objectives, and LongShot retrieval">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              LongShot keeps the index, encoders, hypergraph, and generator of the best current method, and changes
+              only how evidence is scored, with lightweight heads trained on the indexed corpus alone.
+            </p>
+            <ul>
+              <li><strong>Query-aware evidence selection (F1).</strong> Gives the identified product most of the context,
+                and ranks its records by the question instead of the image, with no training.</li>
+              <li><strong>Product-balanced cross-product matching (F2).</strong> Learns attribute spaces in which every
+                product counts equally, and pools record scores such that product size no longer decides the ranking.</li>
+              <li><strong>Query-aware fact ranking (F3).</strong> Learns a key that ranks hypergraph facts by the question
+                instead of by entity degree.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ DATASET -->
+  <section class="section" id="nicoprism">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">NicoPRISM</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              <strong>Nico</strong>tine <strong>PR</strong>oduct <strong>I</strong>mages for <strong>S</strong>urveillance
+              and <strong>M</strong>ultimodal RAG contains tobacco and nicotine images from web catalogs and from TikTok
+              and YouTube frames, labeled with 292 identified products; images whose product could not be identified
+              are kept as distractors. Each catalog image has up to seven attribute captions (item, description,
+              flavors, marketing, shape, color, and printed text), and 720 documents cover brands and vendors, product
+              types, and policy. Labels and captions were verified by our team of public health researchers.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qf-stats">
+        <div class="qf-stat"><span class="qf-num">161,563</span><span class="qf-lab">images</span></div>
+        <div class="qf-stat"><span class="qf-num">292</span><span class="qf-lab">products</span></div>
+        <div class="qf-stat"><span class="qf-num">720</span><span class="qf-lab">documents</span></div>
+        <div class="qf-stat"><span class="qf-num">1,421</span><span class="qf-lab">weak-key questions</span></div>
+      </div>
+
+      <figure class="qf-figure">
+        <img src="./static/images/dataset.jpg"
+          alt="Overview of NicoPRISM: products by tier and product type, an indexed image record with its captions, and the data collection pipeline with experts in the loop">
+        <figcaption>
+          (a) Products by tier and product type. (b) An indexed image record with its labels and caption fields.
+          (c) Data collection with experts in the loop.
+        </figcaption>
+      </figure>
+
+      <div class="columns is-centered mt-5">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              Products are grouped by their number of indexed images <em>L</em>:
+              <span class="lg lg-head">Head</span> (<em>L</em>&nbsp;&gt;&nbsp;100),
+              <span class="lg lg-mid">Mid</span> (20&nbsp;&le;&nbsp;<em>L</em>&nbsp;&le;&nbsp;100), and
+              <span class="lg lg-tail">Tail</span> (<em>L</em>&nbsp;&lt;&nbsp;20).
+              The 70 Head products hold 88.5% of all images, while the 51 Mid and 171 Tail products hold 1.8% and
+              1.5% (Gini index 0.86); among the labeled index records, the shares are 97.6%, 1.8%, and 0.6%. Nicotine pouches and e-cigarettes hold 168 of the 200 Mid and Tail catalog
+              products.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="qf-figure">
+        <img src="./static/images/longtail.png" alt="All 292 products ranked by their number of images, colored by tier">
+        <figcaption>All 292 products ranked by their number of images (log scale), colored by tier. Inset: the Lorenz
+          curve of images over products.</figcaption>
+      </figure>
+
+      <div class="qf-table-wrap mt-5">
+        <table class="qf-table">
+          <thead>
+            <tr>
+              <th>Product type</th>
+              <th>Head</th>
+              <th>Mid</th>
+              <th>Tail</th>
+              <th>Index records</th>
+              <th>Query images</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>E-cigarettes</td><td>11</td><td>15</td><td>36</td><td>36,093</td><td>177</td></tr>
+            <tr><td>Cigars</td><td>7</td><td>0</td><td>2</td><td>26,694</td><td>12</td></tr>
+            <tr><td>Hookah</td><td>7</td><td>0</td><td>0</td><td>19,461</td><td>0</td></tr>
+            <tr><td>Heated tobacco</td><td>12</td><td>0</td><td>1</td><td>18,093</td><td>7</td></tr>
+            <tr><td>Cigarettes</td><td>11</td><td>3</td><td>5</td><td>17,897</td><td>34</td></tr>
+            <tr><td>Pipe tobacco</td><td>3</td><td>0</td><td>0</td><td>11,824</td><td>0</td></tr>
+            <tr><td>Nicotine pouches</td><td>10</td><td>28</td><td>89</td><td>9,389</td><td>643</td></tr>
+            <tr><td>Smokeless tobacco</td><td>9</td><td>4</td><td>3</td><td>5,382</td><td>13</td></tr>
+            <tr><td>Non-nicotine pouches</td><td>0</td><td>1</td><td>11</td><td>83</td><td>42</td></tr>
+            <tr><td>Cannabis vapes</td><td>0</td><td>0</td><td>1</td><td>5</td><td>5</td></tr>
+            <tr><td>Herbal cigarettes</td><td>0</td><td>0</td><td>1</td><td>4</td><td>4</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>Total (catalog products)</td><td>70</td><td>51</td><td>149</td><td>144,925</td><td>937</td></tr>
+          </tfoot>
+        </table>
+        <p class="table-note">Labeled index records; 8,873 further "unknown" records are kept as distractors. The 22
+          products seen only in TikTok frames are Tail products with no indexed record.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ BENCHMARK -->
+  <section class="section" id="vqa">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">NicoPRISM-VQA</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              Existing VQA benchmarks ask about what the image shows, whereas surveillance asks about what it does not.
+              In NicoPRISM-VQA, the image of a Mid or Tail product is only a <em>weak key</em> to evidence stored
+              elsewhere. <strong>Own-product</strong> questions ask about the pictured product, with the answer stated in
+              its other records (hidden-attribute recall, multi-value recall, two-hop identification, flavor&ndash;strength
+              binding, and head-choose questions against visually similar Head look-alikes).
+              <strong>Cross-product</strong> questions ask which other products share an attribute value, such as flavor,
+              strength, claim, imagery, a public health concept, or brand line.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qf-stats">
+        <div class="qf-stat"><span class="qf-num">1,144</span><span class="qf-lab">own-product questions</span></div>
+        <div class="qf-stat"><span class="qf-num">277</span><span class="qf-lab">cross-product questions</span></div>
+        <div class="qf-stat"><span class="qf-num">1,057</span><span class="qf-lab">test questions</span></div>
+        <div class="qf-stat"><span class="qf-num">364</span><span class="qf-lab">development questions</span></div>
+      </div>
+
+      <figure class="qf-figure">
+        <img src="./static/images/benchmark.png" alt="Question families of NicoPRISM-VQA by tier">
+        <figcaption>Questions per family (development + test, with test in parentheses), split by
+          <span class="lg lg-mid">Mid</span> and <span class="lg lg-tail">Tail</span> products. The development split is
+          product-disjoint, and all results are reported on the test split.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ RESULTS -->
+  <section class="section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              We score each response against an answer specification and separate retrieval from generation.
+              <strong>Evidence recall</strong> (EvR) asks whether a record stating the answer reached the context,
+              <strong>grounded accuracy</strong> (G-Acc) scores a response as correct only when a record of the pictured
+              product that states the correct answer is in the context, and <strong>evidence use</strong> (EvU) is the
+              accuracy on those supported questions. On cross-product questions, <strong>grounded set recall</strong>
+              (G-SetR) is the fraction of the asked answer products that a response names with a record in the context
+              stating the shared value.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qf-table-wrap">
+        <table class="qf-table results-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>EvR</th>
+              <th>G-Acc<br><span class="th-sub">GPT-5.4-nano</span></th>
+              <th>EvU<br><span class="th-sub">GPT-5.4-nano</span></th>
+              <th>G-Acc<br><span class="th-sub">Qwen3-VL-8B</span></th>
+              <th>G-SetR<br><span class="th-sub">cross-product</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Standard MM-RAG</td><td>0.753</td><td>0.575</td><td>0.803</td><td>0.488</td><td>0.005</td></tr>
+            <tr><td>MuRAG<sup>&dagger;</sup></td><td>0.696</td><td>0.522</td><td>0.806</td><td>0.455</td><td>0.019</td></tr>
+            <tr><td>Wiki-LLaVA<sup>&dagger;</sup></td><td>0.813</td><td>0.629</td><td>0.804</td><td>0.477</td><td>0.027</td></tr>
+            <tr><td>RAG-Anything</td><td>0.753</td><td>0.572</td><td>0.798</td><td>0.481</td><td>0.005</td></tr>
+            <tr><td>HG-Cap<sup>&Dagger;</sup></td><td>0.407</td><td>0.267</td><td>0.699</td><td>0.228</td><td>0.101</td></tr>
+            <tr><td>HG-Vis<sup>&Dagger;</sup> (best current)</td><td>0.806</td><td>0.624</td><td>0.806</td><td>0.517</td><td>0.027</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>LongShot</td><td>0.923</td><td>0.740</td><td>0.817</td><td>0.610</td><td>0.166</td></tr>
+          </tfoot>
+        </table>
+        <p class="table-note">Test split, knowledge base of images, captions, and passages. EvR, G-Acc, and EvU on
+          own-product questions; G-SetR on the 135 open cross-product questions (GPT-5.4-nano).
+          <sup>&dagger;</sup>Training-free variant. <sup>&Dagger;</sup>Our HyperGraphRAG extensions.</p>
+      </div>
+
+      <!-- [EVIDENCE USE] left out for brevity
+      <div class="columns is-centered is-vcentered mt-5">
+        <div class="column is-6">
+          <figure class="qf-figure">
+            <img src="./static/images/evidence_use.png" alt="Sources of the answer brands named by each multimodal RAG method">
+          </figure>
+        </div>
+        <div class="column is-6">
+          <div class="content has-text-justified">
+            <p>
+              <strong>The gain comes from retrieval.</strong> LongShot raises EvR from 0.806 to 0.923 and G-Acc with
+              both generators, while EvU barely changes (0.817 vs. 0.806).
+            </p>
+            <p>
+              <strong>Where do named brands come from?</strong> Tracing each named answer brand to its source in the
+              prompt, no method names a correct brand absent from its prompt. HG-Vis names as many answer brands as
+              HG-Cap but grounds far fewer; LongShot names 0.33 and grounds 0.17 of the answer brands, mostly on Tail
+              queries.
+            </p>
+            <p>
+              <strong>Each component counters its failure case.</strong> F1 alone raises G-Acc from 0.624 to 0.728
+              without training, F2 raises the share of Tail answer products in the context from 0.021 to 0.126, and
+              the fact key of F3 raises the fact answer Hit@40 from 0.035 to 0.983.
+            </p>
+          </div>
+        </div>
+      </div>
+      [/EVIDENCE USE] -->
+    </div>
+  </section>
+
+  <!-- ============================================================ BIBTEX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bib-head">
+        <h2 class="title">BibTeX</h2>
+        <button class="button is-small is-rounded copy-bib" type="button" data-target="bibtex-code">
+          <span class="icon is-small"><i class="far fa-copy"></i></span><span>Copy</span>
+        </button>
+      </div>
+      <pre><code id="bibtex-code">@misc{sernaaguilera2026longshot,
+    author = {Serna-Aguilera, Manuel and Truong, Thanh-Dat and Irungu, Mercy and Trice, Hudson Neal and Dobbs, Page and Luu, Khoa},
+    title  = {LongShot: Query-Aware Embedding Spaces for Long-Tailed Image Search in Multimodal Retrieval-Augmented Generation},
+    note   = {Preprint},
+    year   = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <a class="icon-link" href="#" title="Paper (coming soon)">
+          <i class="fas fa-file-pdf"></i>
+        </a>
+        <a class="icon-link" href="https://uark-cviu.github.io" title="CVIU Lab">
+          <i class="fas fa-globe"></i>
+        </a>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p style="text-align:center;">
+              Source code borrowed from <a href="https://keunhong.com/">Keunhong Park</a>'s <a
+                href="https://nerfies.github.io/">Nerfies</a> website.
+            </p>
+            <p style="text-align:center;">
+              NicoPRISM is released for non-commercial research under CC BY-NC 4.0. Product images are not redistributed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
