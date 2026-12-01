@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>δ-APO: Domain Adaptive Policy Optimization for Large Multimodal Learning</title>
+<meta name="description" content="Adapting multimodal response policies with labeled source data and unlabeled target inputs.">
+<link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700%7CNoto+Sans:400,600,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/bulma.min.css">
+<link rel="stylesheet" href="static/css/index.css">
+<script src="static/js/index.js" defer>
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="project-nav" aria-label="Main navigation">
+<a href="https://uark-cviu.github.io/">CVIU Lab</a>
+<a href="#results">Experimental Results</a>
+</nav>
+<main id="main">
+<header class="hero">
+<div class="hero-body">
+<div class="container is-max-desktop has-text-centered">
+<p class="method-name">δ-APO<span>Domain Adaptive Policy Optimization</span>
+</p>
+<h1 class="title is-1 publication-title">δ-APO: Domain Adaptive Policy Optimization for Large Multimodal Learning</h1>
+<div class="publication-authors is-size-5">
+<span class="author-block">Thanh-Dat Truong<sup>1</sup>
+</span>, <span class="author-block">Huu-Thien Tran<sup>1</sup>
+</span>, <span class="author-block">Vinh-Tiep Nguyen<sup>2</sup>
+</span>, <span class="author-block">Ashley Dowling<sup>3</sup>
+</span>, <span class="author-block">Bhiksha Raj<sup>4</sup>
+</span>, <span class="author-block">Khoa Luu<sup>1</sup>
+</span>
+</div>
+<div class="affiliations">
+<span>
+<sup>1</sup>CVIU Lab, University of Arkansas, USA</span>
+<span>
+<sup>2</sup>University of Information Technology, VNU-HCMC</span>
+<span>
+<sup>3</sup>Department of Entomology and Plant Pathology, University of Arkansas, USA</span>
+<span>
+<sup>4</sup>Carnegie Mellon University, USA</span>
+</div>
+<div class="publication-links">
+<a class="button is-dark is-rounded" href="#method">Method</a>
+<a class="button is-dark is-rounded" href="#results">Results</a>
+<a class="button is-dark is-rounded" href="#BibTeX">BibTeX</a>
+</div>
+<figure>
+<a href="static/images/highlight_V4.png" aria-label="Open figure at full resolution">
+<img src="static/images/highlight_V4.png" width="3506" height="3529" alt="Adapting multimodal response policies with labeled source data and unlabeled target inputs." fetchpriority="high">
+</a>
+<figcaption>Adapting multimodal response policies with labeled source data and unlabeled target inputs.</figcaption>
+</figure>
+</div>
+</div>
+</header>
+<section class="section band" id="highlights" aria-labelledby="highlights-title">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" id="highlights-title">Highlights</h2>
+<div class="content">
+<ul>
+<li>
+<strong>No target response annotations:</strong> learn from labeled source pairs and unlabeled target inputs, without human preferences or a learned reward model.</li>
+<li>
+<strong>Two complementary rewards:</strong> reduce domain discrepancy while preserving compatibility between each input and its generated response.</li>
+<li>
+<strong>Analytical feedback:</strong> derive rewards from Maximum Mean Discrepancy objectives over frozen reference-model representations.</li>
+<li>
+<strong>Consistent transfer:</strong> improve accuracy across eight scenarios and three Qwen-VL backbones.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section " id="abstract" aria-labelledby="abstract-title">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" id="abstract-title">Abstract</h2>
+<div class="content">
+<p>Large Multimodal Models (LMMs) encounter distribution shifts when deployed in environments without target response annotations. Unsupervised domain adaptation addresses this setting, but adapting variable-length responses requires feedback that guides transfer while preserving multimodal correctness. To address this problem, we propose Domain-Adaptive Policy Optimization (D-APO or δ-APO), which derives sequence-level rewards from labeled source pairs and unlabeled target inputs without a learned reward model. Our δ-APO approach presents two complementary signals: a domain discrepancy reward that guides target behavior toward correct source behavior, and a compatibility reward that discourages input-inconsistent alignment. Both arise as analytical witnesses of explicit Maximum Mean Discrepancy objectives over frozen reference-model representations. Group Relative Policy Optimization uses these rewards to update the LMM without human preferences or a learned value function. We establish that the dual rewards recover the adaptation policy gradient, characterize compatibility separation, and derive a target-risk bound under behavior sufficiency. Experimental results across different multimodal domain adaptation benchmarks show the State-of-the-Art (SOTA) performance of our proposed method.</p>
+</div>
+</div>
+</section>
+<section class="section band" id="method" aria-labelledby="method-title">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" id="method-title">The δ-APO Framework</h2>
+<figure>
+<a href="static/images/framework_V3.jpg" aria-label="Open figure at full resolution">
+<img src="static/images/framework_V3.jpg" width="6251" height="1746" alt="The proposed δ-APO framework. Select any figure to view it at full resolution." loading="lazy">
+</a>
+<figcaption>The proposed δ-APO framework. Select any figure to view it at full resolution.</figcaption>
+</figure>
+<div class="content method-explanation">
+<h3 class="title is-4">Align behavior across domains</h3>
+<p>The domain discrepancy reward compares target behavior with correct source behavior in a frozen representation space. It guides the response policy toward the source behavior distribution.</p>
+<h3 class="title is-4">Keep responses grounded in their inputs</h3>
+<p>The compatibility reward contrasts correct source input–response pairs with mismatched pairs. This complementary signal discourages alignment that produces input-inconsistent answers.</p>
+<h3 class="title is-4">Optimize with group-relative feedback</h3>
+<p>GRPO updates the policy using groups of sampled target responses and the combined analytical rewards. A source SFT objective preserves source supervision; the reference model remains frozen.</p>
+</div>
+</div>
+</section>
+<section class="section " id="results" aria-labelledby="results-title">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" id="results-title">Experimental Results</h2>
+<div class="content">
+<p>Evaluation spans VQA, OCR, document understanding, and five held-out specialist domains. All values below are reported accuracy (%); higher is better. DocVQA results are development-only.</p>
+</div>
+<div class="table-container" tabindex="0" role="region" aria-label="Qwen2.5-VL-3B · Accuracy (%) ↑">
+<table class="table is-striped is-fullwidth">
+<caption>Qwen2.5-VL-3B · Accuracy (%) ↑</caption>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">VizWiz</th>
+<th scope="col">TextVQA</th>
+<th scope="col">DocVQA*</th>
+<th scope="col">Driving</th>
+<th scope="col">Finance</th>
+<th scope="col">Medical</th>
+<th scope="col">Remote sensing</th>
+<th scope="col">Science</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Pretrained</th>
+<td>60.93</td>
+<td>63.88</td>
+<td>88.51</td>
+<td>61.82</td>
+<td>65.88</td>
+<td>67.16</td>
+<td>71.34</td>
+<td>63.17</td>
+</tr>
+<tr>
+<th scope="row">Source-only SFT</th>
+<td>60.82</td>
+<td>64.85</td>
+<td>87.68</td>
+<td>61.94</td>
+<td>65.30</td>
+<td>68.42</td>
+<td>72.44</td>
+<td>65.57</td>
+</tr>
+<tr>
+<th scope="row">Self-training</th>
+<td>61.57</td>
+<td>66.98</td>
+<td>89.08</td>
+<td>64.43</td>
+<td>67.45</td>
+<td>69.53</td>
+<td>73.57</td>
+<td>67.20</td>
+</tr>
+<tr>
+<th scope="row">Entropy Minimization</th>
+<td>59.55</td>
+<td>65.29</td>
+<td>86.73</td>
+<td>61.96</td>
+<td>66.25</td>
+<td>68.21</td>
+<td>72.01</td>
+<td>66.23</td>
+</tr>
+<tr>
+<th scope="row">Direct Feature MMD</th>
+<td>60.05</td>
+<td>65.42</td>
+<td>89.00</td>
+<td>63.42</td>
+<td>66.20</td>
+<td>69.83</td>
+<td>72.69</td>
+<td>66.24</td>
+</tr>
+<tr>
+<th scope="row">Adversarial Alignment</th>
+<td>59.90</td>
+<td>65.66</td>
+<td>86.80</td>
+<td>61.95</td>
+<td>66.71</td>
+<td>69.03</td>
+<td>72.39</td>
+<td>65.21</td>
+</tr>
+<tr class="ours">
+<th scope="row">δ-APO</th>
+<td>66.15</td>
+<td>70.86</td>
+<td>93.02</td>
+<td>68.03</td>
+<td>71.90</td>
+<td>73.77</td>
+<td>77.61</td>
+<td>71.08</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-container" tabindex="0" role="region" aria-label="Qwen3-VL-4B · Accuracy (%) ↑">
+<table class="table is-striped is-fullwidth">
+<caption>Qwen3-VL-4B · Accuracy (%) ↑</caption>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">VizWiz</th>
+<th scope="col">TextVQA</th>
+<th scope="col">DocVQA*</th>
+<th scope="col">Driving</th>
+<th scope="col">Finance</th>
+<th scope="col">Medical</th>
+<th scope="col">Remote sensing</th>
+<th scope="col">Science</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Pretrained</th>
+<td>62.70</td>
+<td>66.49</td>
+<td>90.17</td>
+<td>63.01</td>
+<td>66.89</td>
+<td>69.48</td>
+<td>73.97</td>
+<td>66.55</td>
+</tr>
+<tr>
+<th scope="row">Source-only SFT</th>
+<td>61.66</td>
+<td>67.14</td>
+<td>88.91</td>
+<td>63.74</td>
+<td>68.35</td>
+<td>70.77</td>
+<td>74.64</td>
+<td>66.83</td>
+</tr>
+<tr>
+<th scope="row">Self-training</th>
+<td>64.46</td>
+<td>68.73</td>
+<td>90.66</td>
+<td>65.04</td>
+<td>70.13</td>
+<td>71.93</td>
+<td>75.61</td>
+<td>68.33</td>
+</tr>
+<tr>
+<th scope="row">Entropy Minimization</th>
+<td>62.30</td>
+<td>68.86</td>
+<td>87.74</td>
+<td>64.97</td>
+<td>68.54</td>
+<td>71.05</td>
+<td>75.52</td>
+<td>67.63</td>
+</tr>
+<tr>
+<th scope="row">Direct Feature MMD</th>
+<td>63.58</td>
+<td>67.82</td>
+<td>89.49</td>
+<td>66.21</td>
+<td>69.19</td>
+<td>71.76</td>
+<td>74.81</td>
+<td>68.33</td>
+</tr>
+<tr>
+<th scope="row">Adversarial Alignment</th>
+<td>62.58</td>
+<td>68.30</td>
+<td>89.46</td>
+<td>64.87</td>
+<td>69.95</td>
+<td>71.46</td>
+<td>75.39</td>
+<td>68.83</td>
+</tr>
+<tr class="ours">
+<th scope="row">δ-APO</th>
+<td>68.77</td>
+<td>73.08</td>
+<td>94.09</td>
+<td>70.55</td>
+<td>74.46</td>
+<td>76.74</td>
+<td>80.38</td>
+<td>73.78</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-container" tabindex="0" role="region" aria-label="Qwen3-VL-8B · Accuracy (%) ↑">
+<table class="table is-striped is-fullwidth">
+<caption>Qwen3-VL-8B · Accuracy (%) ↑</caption>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">VizWiz</th>
+<th scope="col">TextVQA</th>
+<th scope="col">DocVQA*</th>
+<th scope="col">Driving</th>
+<th scope="col">Finance</th>
+<th scope="col">Medical</th>
+<th scope="col">Remote sensing</th>
+<th scope="col">Science</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Pretrained</th>
+<td>65.14</td>
+<td>69.87</td>
+<td>92.99</td>
+<td>66.05</td>
+<td>69.67</td>
+<td>72.55</td>
+<td>76.52</td>
+<td>69.59</td>
+</tr>
+<tr>
+<th scope="row">Source-only SFT</th>
+<td>65.00</td>
+<td>70.32</td>
+<td>88.85</td>
+<td>66.77</td>
+<td>70.54</td>
+<td>73.97</td>
+<td>77.86</td>
+<td>69.00</td>
+</tr>
+<tr>
+<th scope="row">Self-training</th>
+<td>65.79</td>
+<td>71.75</td>
+<td>90.55</td>
+<td>68.14</td>
+<td>73.08</td>
+<td>75.00</td>
+<td>78.02</td>
+<td>71.77</td>
+</tr>
+<tr>
+<th scope="row">Entropy Minimization</th>
+<td>65.65</td>
+<td>71.49</td>
+<td>88.77</td>
+<td>67.13</td>
+<td>70.73</td>
+<td>74.14</td>
+<td>77.89</td>
+<td>69.52</td>
+</tr>
+<tr>
+<th scope="row">Direct Feature MMD</th>
+<td>66.58</td>
+<td>70.61</td>
+<td>90.44</td>
+<td>68.41</td>
+<td>72.70</td>
+<td>73.14</td>
+<td>77.88</td>
+<td>70.58</td>
+</tr>
+<tr>
+<th scope="row">Adversarial Alignment</th>
+<td>66.22</td>
+<td>71.10</td>
+<td>90.12</td>
+<td>68.50</td>
+<td>70.75</td>
+<td>74.45</td>
+<td>77.46</td>
+<td>71.21</td>
+</tr>
+<tr class="ours">
+<th scope="row">δ-APO</th>
+<td>70.93</td>
+<td>75.77</td>
+<td>95.51</td>
+<td>72.89</td>
+<td>77.46</td>
+<td>78.67</td>
+<td>82.54</td>
+<td>76.08</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="content">
+<p>
+<span class="table-note">Transfers: VQAv2 → VizWiz; OCR-VQA → TextVQA; TextVQA → DocVQA. Each specialist target uses the other four domains as labeled sources. *DocVQA is development-only. Tables scroll horizontally on smaller screens.</span>
+</p>
+</div>
+</div>
+</section>
+<section class="section band" id="ablation" aria-labelledby="ablation-title">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" id="ablation-title">What Each Reward Contributes</h2>
+<div class="content">
+<p>The combined reward outperforms either individual reward on all three transfers with Qwen3-VL-4B. Compatibility feedback adds 1.39, 2.08, and 2.27 percentage points over domain feedback alone.</p>
+</div>
+<div class="table-container" tabindex="0" role="region" aria-label="Dual domain feedback · Accuracy (%) ↑">
+<table class="table is-striped is-fullwidth">
+<caption>Dual domain feedback · Accuracy (%) ↑</caption>
+<thead>
+<tr>
+<th scope="col">Transfer</th>
+<th scope="col">Pretrained</th>
+<th scope="col">Domain reward</th>
+<th scope="col">Compatibility reward</th>
+<th scope="col">Combined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">VQAv2 → VizWiz</th>
+<td>62.70</td>
+<td>67.38</td>
+<td>65.44</td>
+<td>68.77</td>
+</tr>
+<tr>
+<th scope="row">OCR-VQA → TextVQA</th>
+<td>66.49</td>
+<td>71.00</td>
+<td>69.75</td>
+<td>73.08</td>
+</tr>
+<tr>
+<th scope="row">TextVQA → DocVQA</th>
+<td>90.17</td>
+<td>91.82</td>
+<td>90.53</td>
+<td>94.09</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="section " id="BibTeX" aria-labelledby="BibTeX-title">
+<div class="container is-max-desktop">
+<h2 class="title is-3 has-text-centered" id="BibTeX-title">BibTeX</h2>
+<button class="button is-small" id="copy-citation" type="button">Copy citation</button>
+<span id="copy-status" role="status" aria-live="polite">
+</span>
+<pre>
+<code id="citation">@misc{truong2027dapo,
+  title={{$\delta$}-APO: Domain Adaptive Policy Optimization for Large Multimodal Learning},
+  author={Truong, Thanh-Dat and Tran, Huu-Thien and Nguyen, Vinh-Tiep and Dowling, Ashley and Raj, Bhiksha and Luu, Khoa},
+  year={2027},
+  note={Manuscript}
+}</code>
+</pre>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container is-max-desktop has-text-centered">This project page follows the <a href="https://uark-cviu.github.io/projects/Phi-MPO/">Φ-MPO</a> website template, adapted from <a href="https://uark-cviu.github.io/projects/Fai-DPO/">Φ-DPO</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</div>
+</footer>
+</body>
+</html>
