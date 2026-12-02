@@ -1,4 +1,19 @@
 .publication-links .link-block { display: inline-block; }
+#dipact-paper-links .button:disabled {
+  font-family: inherit;
+  margin: 5px 0;
+  opacity: 1;
+}
+@media (max-width: 480px) {
+  #dipact-paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 .25rem;
+    margin-inline: -.75rem;
+  }
+  #dipact-paper-links .button { font-size: .875rem; padding-inline: .65em; }
+}
 .teaser img, .plate img { display: block; width: 100%; height: auto; }
 .teaser .subtitle { margin: .85rem auto 0; }
 .content figure.plate { margin: 1.15rem 0; }
