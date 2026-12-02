@@ -80,7 +80,11 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3" id="abstract-title">Abstract</h2>
-        <div class="content has-text-justified"><p>Optical microscopy can reveal flake thickness, but appearance changes across materials. CLIFF learns new material and thickness classes sequentially while retaining earlier ones. On a grouped four-material benchmark, it achieved higher final accuracy and lower average forgetting than naive fine-tuning and Learning to Prompt across three training seeds.</p></div>
+        <div class="content has-text-justified">
+          <p>Identifying flakes of the desired thickness is crucial for selecting candidate materials for quantum devices. Automated layer classification from optical microscopy remains challenging because different thicknesses can produce similar optical signatures, and flake appearance varies across materials. As new materials are introduced, a classifier must learn to recognize their layer classes while retaining its ability to identify flakes from previously learned materials.</p>
+          <p>This paper proposes a new Continual-Learning Framework for Flake Layer Classification (CLIFF). The proposed framework freezes the backbone and base head after training on a reference material. For each new material, it learns a material-specific prompt pool, embedding, and delta head. Together, these components predict the material and thickness from the flake crop alone. Training incorporates memory replay with knowledge distillation.</p>
+          <p>CLIFF achieves higher mean accuracy across learning stages, higher final accuracy, and lower average forgetting than naive fine-tuning and Learning-to-Prompt (L2P) across three training seeds on a grouped four-material benchmark.</p>
+        </div>
       </div>
     </div>
   </div>
