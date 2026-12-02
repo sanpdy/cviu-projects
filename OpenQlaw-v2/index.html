@@ -1,67 +1,195 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="OpenQlaw-v2 uses one QuPAINT checkpoint for material characterization, tool use, and multi-turn microscopy inspection.">
   <title>OpenQlaw-v2: A Unified Agentic AI Assistant for Analysis of 2D Quantum Materials</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="../DiPACT/static/css/bulma.min.css">
+  <link rel="stylesheet" href="../DiPACT/static/css/index.css">
+  <link rel="stylesheet" href="../DiPACT/site.css">
   <link rel="stylesheet" href="../research-paper.css">
+  <script defer src="../research-navigation.js"></script>
 </head>
-<body class="paper-project">
-  <main>
-    <header class="project-header has-text-centered">
-      <div class="container is-max-desktop">
-        <h1 class="title publication-title">OpenQlaw-v2: A Unified Agentic AI Assistant for Analysis of 2D Quantum Materials</h1>
-        <p class="authors"><span>Sankalp Pandey,</span> <span>Thanh-Dat Truong,</span> <span>Tim Faltermeier,</span> <span>Nicholas Borys,</span> <span>Hugh Churchill,</span> <span>Khoa Luu</span></p>
-        <p class="affiliations"><span>University of Arkansas</span><span>Montana State University</span><span>University of Utah</span><span>MonArk NSF Quantum Foundry</span></p>
-        <nav class="publication-links" aria-label="Paper links">
-          <a class="button is-dark is-rounded" href="https://arxiv.org/pdf/2611.41425v2">Paper</a>
-          <a class="button is-dark is-rounded" href="https://arxiv.org/abs/2611.41425">arXiv</a>
-          <a class="button is-dark is-rounded" href="#BibTeX">BibTeX</a>
-          <a class="button is-light is-rounded" href="../OpenQlaw/">Original OpenQlaw</a>
-        </nav>
-        <p class="summary">One QuPAINT checkpoint both characterizes flakes and coordinates scientific tools across follow-up questions.</p>
+<body>
+<nav class="navbar" aria-label="Main navigation">
+  <div class="navbar-brand">
+    <button type="button" class="navbar-burger" aria-label="Menu" aria-expanded="false" aria-controls="research-menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="navbar-menu" id="research-menu">
+    <div class="navbar-start is-justify-content-center is-flex-grow-1">
+      <a class="navbar-item" href="https://uark-cviu.github.io/" aria-label="Lab homepage">⌂</a>
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link" href="#team">More Research</a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="../DiPACT/">DiPACT</a>
+          <a class="navbar-item" href="../qupaint/">QuPAINT</a>
+          <a class="navbar-item" href="../OpenQlaw/">OpenQlaw</a>
+        </div>
       </div>
-    </header>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">OpenQlaw-v2: A Unified Agentic AI Assistant for Analysis of 2D Quantum Materials</h1>
+          <div class="is-size-5 publication-authors" aria-label="Authors">
+            <span class="author-block"><a href="https://www.sankalppandey.tech/">Sankalp Pandey</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://truongthanhdat.github.io/">Thanh-Dat Truong</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.boryslab.com/people-1">Tim Faltermeier</a><sup>2,3,5</sup>,</span>
+            <span class="author-block"><a href="https://www.boryslab.com/people-1">Nicholas Borys</a><sup>3,5</sup>,</span>
+            <span class="author-block"><a href="https://physics.uark.edu/directory/index/uid/hchurch/name/Hugh+Churchill/">Hugh Churchill</a><sup>4,5</sup>,</span>
+            <span class="author-block"><a href="https://engineering.uark.edu/electrical-engineering-computer-science/electrical-engineering-faculty/uid/khoaluu/name/Khoa+Luu/">Khoa Luu</a><sup>1,5</sup></span>
+          </div>
+          <div class="is-size-5 publication-authors" aria-label="Affiliations">
+            <span class="author-block"><sup>1</sup>Quantum AI Lab, University of Arkansas,</span>
+            <span class="author-block"><sup>2</sup>Montana State University,</span>
+            <span class="author-block"><sup>3</sup>University of Utah,</span>
+            <span class="author-block"><sup>4</sup>Department of Physics, University of Arkansas,</span>
+            <span class="author-block"><sup>5</sup>MonArk NSF Quantum Foundry</span>
+          </div>
+          <div class="column has-text-centered">
+            <nav class="publication-links" aria-label="Paper links">
+              <span class="link-block"><a href="https://arxiv.org/pdf/2611.41425v2" class="external-link button is-normal is-rounded is-dark"><span class="icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 16h6m-6-4h6"/></svg></span><span>PDF</span></a></span>
+              <span class="link-block"><a href="https://arxiv.org/abs/2611.41425" class="external-link button is-normal is-rounded is-dark"><span>arXiv</span></a></span>
+              <span class="link-block"><a href="../OpenQlaw/" class="external-link button is-normal is-rounded is-dark"><span>Original OpenQlaw</span></a></span>
+              <span class="link-block"><a href="#BibTeX" class="external-link button is-normal is-rounded is-dark"><span>BibTeX</span></a></span>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="hero teaser" aria-label="Paper overview figure">
+  <div class="container is-max-desktop">
+    <div class="hero-body content">
+      <figure class="plate">
+        <a href="assets/inspection.webp"><img src="assets/inspection.webp" width="1720" height="833" alt="Recorded OpenQlaw-v2 conversation showing candidate counting, ranking, annotation, and calibrated bounding-box measurement."></a>
+        <figcaption>OpenQlaw-v2 retains the candidate list and calibration for follow-up inspection requests.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="abstract" aria-labelledby="abstract-title">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3" id="abstract-title">Abstract</h2>
+        <div class="content has-text-justified"><p>OpenQlaw-v2 adapts QuPAINT to coordinate scientific tools within the same checkpoint it uses for microscopy analysis. It preserves the original characterization outputs on the 24 evaluated images and uses less GPU memory than the tested two-model deployment.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="method" aria-labelledby="method-title">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3" id="method-title">OpenQlaw-v2 Overview</h2>
+    <p>One QuPAINT checkpoint serves both roles. The adapter is enabled for reasoning and tool calls, and disabled for the original image-analysis path.</p>
+    <figure class="plate">
+      <a href="assets/architecture.webp"><img src="assets/architecture.webp" width="1720" height="1000" loading="lazy" alt="One QuPAINT checkpoint with adapter-enabled reasoning and adapter-disabled image analysis, connected to scientific tools and persistent inspection context."></a>
+    </figure>
+  </div>
+</section>
+<section class="section" id="results" aria-labelledby="results-title">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3" id="results-title">Inspection Performance</h2>
+    <p>OpenQlaw-v2 uses 8.89 GiB of resident GPU memory, compared with 29.59 GiB in the tested two-model deployment. The two-model system completes more full image workflows.</p>
+    <div class="table-wrap" id="result-table" tabindex="0" role="region" aria-labelledby="results-title">
+      <table class="table is-fullwidth">
+      <caption>Task success uses 60 record-based episodes. Each image workflow requires completing all five requests.</caption>
+      <thead><tr><th scope="col">Configuration</th><th scope="col">Strict task</th><th scope="col">Refusal-aware task</th><th scope="col">Image workflow</th><th scope="col">Resident GPU</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Unadapted QuPAINT</th><td>24/60</td><td>24/60</td><td>0/12</td><td>8.87 GiB</td></tr>
+      <tr><th scope="row">Qwen3-VL-32B + QuPAINT</th><td>54/60</td><td>54/60</td><td>12/12</td><td>29.59 GiB</td></tr>
+      <tr class="ours"><th scope="row">OpenQlaw-v2</th><td>48/60</td><td>54/60</td><td>10/12</td><td>8.89 GiB</td></tr>
+      </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section" id="team" aria-labelledby="team-title">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered mb-5" id="team-title">Team</h2>
+    <div class="columns is-centered is-multiline">
+      <article class="column is-4-tablet has-text-centered">
+        <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/sankalp.webp" width="128" height="128" loading="lazy" alt=""></figure>
+        <h3 class="title is-5 mt-4 mb-1"><a href="https://www.sankalppandey.tech/">Sankalp Pandey</a></h3>
+        <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+      </article>
+      <article class="column is-4-tablet has-text-centered">
+        <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../OpenQlaw/static/images/team/thanhdattruong.jpeg" width="128" height="128" loading="lazy" alt=""></figure>
+        <h3 class="title is-5 mt-4 mb-1"><a href="https://truongthanhdat.github.io/">Thanh-Dat Truong</a></h3>
+        <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+      </article>
+      <article class="column is-4-tablet has-text-centered">
+        <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../OpenQlaw/static/images/team/timfaltermeier.webp" width="128" height="128" loading="lazy" alt=""></figure>
+        <h3 class="title is-5 mt-4 mb-1"><a href="https://www.boryslab.com/people-1">Tim Faltermeier</a></h3>
+        <p class="is-size-7 has-text-grey">Montana State University</p>
+      </article>
+      <article class="column is-4-tablet has-text-centered">
+        <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/nicholasborys.webp" width="128" height="128" loading="lazy" alt=""></figure>
+        <h3 class="title is-5 mt-4 mb-1"><a href="https://www.boryslab.com/people-1">Nicholas Borys</a></h3>
+        <p class="is-size-7 has-text-grey">University of Utah</p>
+      </article>
+      <article class="column is-4-tablet has-text-centered">
+        <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/hughchurchill.webp" width="128" height="128" loading="lazy" alt=""></figure>
+        <h3 class="title is-5 mt-4 mb-1"><a href="https://physics.uark.edu/directory/index/uid/hchurch/name/Hugh+Churchill/">Hugh Churchill</a></h3>
+        <p class="is-size-7 has-text-grey">Department of Physics, University of Arkansas</p>
+      </article>
+      <article class="column is-4-tablet has-text-centered">
+        <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/khoaluu.webp" width="128" height="128" loading="lazy" alt=""></figure>
+        <h3 class="title is-5 mt-4 mb-1"><a href="https://engineering.uark.edu/electrical-engineering-computer-science/electrical-engineering-faculty/uid/khoaluu/name/Khoa+Luu/">Khoa Luu</a></h3>
+        <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="acknowledgements" aria-labelledby="acknowledgements-title">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered mb-5" id="acknowledgements-title">Acknowledgements</h2>
 
-    <section class="section band" id="method" aria-labelledby="method-title">
-      <div class="container is-max-desktop">
-        <div class="content">
-          <h2 id="method-title" class="title is-3">One checkpoint, two modes</h2>
-          <p>OpenQlaw-v2 enables a trained language adapter for planning and tool calls. It disables the adapter for image analysis, which uses the original QuPAINT model. Image-specific records keep the candidate identities and calibration available for follow-up requests, and deterministic tools handle counting, ranking, bounding-box measurements, and annotations.</p>
-        </div>
-        <figure class="project-figure">
-          <a href="assets/architecture.webp"><img src="assets/architecture.webp" width="1720" height="1000" alt="OpenQlaw-v2 architecture with an adapter-enabled reasoning mode, an adapter-disabled material analysis mode, scientific tools, and persistent inspection records."></a>
-          <figcaption>The reasoning and image analysis modes share the same checkpoint and use a common inspection record.</figcaption>
-        </figure>
+      <div class="content has-text-justified">
+        <p>
+          This work is partly supported by MonArk NSF Quantum Foundry (DMR-1906383), NSF PCL-Test Bed AURORA
+          (2607535) and NSF Quantum Award (2444042). It acknowledges the Arkansas High-Performance Computing
+          Center for providing GPUs.
+        </p>
       </div>
-    </section>
 
-    <section class="section" id="results" aria-labelledby="results-title">
-      <div class="container is-max-desktop">
-        <div class="content">
-          <h2 id="results-title" class="title is-3">Inspection performance</h2>
-          <p>The unified system uses 8.89 GiB of resident GPU memory in the tested deployment, compared with 29.59 GiB for the two-model system. The two-model system completes more of the end-to-end image workflows.</p>
+      <div class="columns is-centered is-vcentered mt-5">
+        <div class="column is-4 has-text-centered">
+          <figure class="image" style="display: inline-block;">
+            <img src="../DiPACT/assets/acknowledgements/monark.png" alt="MONARK Quantum Foundry Logo"
+              style="max-height: 120px; width: auto;">
+          </figure>
         </div>
-        <div class="table-container">
-          <table class="table is-fullwidth">
-            <caption>Task success uses 60 record-based episodes. Each image workflow requires completing all five requests.</caption>
-            <thead><tr><th scope="col">Configuration</th><th scope="col">Strict task</th><th scope="col">Refusal-aware task</th><th scope="col">Image workflow</th><th scope="col">Resident GPU</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Unadapted QuPAINT</th><td>24/60</td><td>24/60</td><td>0/12</td><td>8.87 GiB</td></tr>
-              <tr><th scope="row">Qwen3-VL-32B + QuPAINT</th><td>54/60</td><td>54/60</td><td>12/12</td><td>29.59 GiB</td></tr>
-              <tr class="highlight"><th scope="row">OpenQlaw-v2</th><td>48/60</td><td>54/60</td><td>10/12</td><td>8.89 GiB</td></tr>
-            </tbody>
-          </table>
+
+        <div class="column is-4 has-text-centered">
+          <figure class="image" style="display: inline-block;">
+            <img src="../DiPACT/assets/acknowledgements/nsf.png" alt="National Science Foundation Logo"
+              style="max-height: 120px; width: auto;">
+          </figure>
         </div>
-        <figure class="project-figure">
-          <a href="assets/inspection.webp"><img src="assets/inspection.webp" width="1720" height="833" loading="lazy" alt="Recorded OpenQlaw-v2 conversation showing candidate counting, ranking, visual annotation, and a calibrated bounding-box area measurement."></a>
-          <figcaption>A recorded inspection starts with candidate counting and ends with a calibrated measurement of the selected flake.</figcaption>
-        </figure>
+
+        <div class="column is-4 has-text-centered">
+          <figure class="image" style="display: inline-block;">
+            <img src="../DiPACT/assets/acknowledgements/ahpcc-logo.png" alt="Arkansas High-Performance Computing Center Logo"
+              style="max-height: 120px; width: auto;">
+          </figure>
+        </div>
+
       </div>
-    </section>
-    <section class="section" id="BibTeX" aria-labelledby="bibtex-title">
+
+    </div>
+  </section>
+<section class="section" id="BibTeX" aria-labelledby="bibtex-title">
   <div class="container is-max-desktop content">
     <h2 class="title is-3" id="bibtex-title">BibTeX</h2>
     <pre><code>@misc{pandey2026openqlawv2,
@@ -77,7 +205,21 @@
 }</code></pre>
   </div>
 </section>
-  </main>
-  <footer class="footer"><div class="container has-text-centered"><a href="https://uark-cviu.github.io/">CVIU Lab, University of Arkansas</a></div></footer>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered footer-links">
+      <a class="icon-link" href="https://arxiv.org/pdf/2611.41425v2" title="PDF" aria-label="PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 16h6m-6-4h6"/></svg></a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>Source code borrowed from <a href="https://keunhong.com/">Keunhong Park</a>’s <a href="https://nerfies.github.io/">Nerfies</a> website (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+          <p>Please contact <a href="https://www.sankalppandey.tech/">Sankalp Pandey</a> for feedback and questions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
