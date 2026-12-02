@@ -23,7 +23,7 @@
     <div class="navbar-start is-justify-content-center is-flex-grow-1">
       <a class="navbar-item" href="https://uark-cviu.github.io/" aria-label="Lab homepage">⌂</a>
       <div class="navbar-item has-dropdown is-hoverable">
-        <a class="navbar-link" href="#team">More Research</a>
+        <a class="navbar-link" href="#publications">More Research</a>
         <div class="navbar-dropdown">
           <a class="navbar-item" href="../DiPACT/">DiPACT</a>
           <a class="navbar-item" href="../qupaint/">QuPAINT</a>
@@ -56,7 +56,7 @@
             <span class="author-block"><sup>3</sup>Department of Physics, University of Arkansas,</span>
             <span class="author-block"><sup>4</sup>MonArk NSF Quantum Foundry</span>
           </div>
-          <p class="paper-venue"><a href="https://soict.org/">SoICT 2026 · Oral Presentation</a></p>
+          <p class="paper-venue has-text-centered" style="font-size: 1.5em; color: #000;">🎉 <strong>Accepted to <a class="has-text-black" href="https://soict.org/">SoICT 2026</a> (Oral)</strong> 🎉</p>
           <div class="column has-text-centered">
               <nav class="publication-links" aria-label="Paper links">
                 <span class="link-block"><a href="https://arxiv.org/abs/2603.17043" class="external-link button is-normal is-rounded is-dark"><span class="icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg></span><span>arXiv</span></a></span>
@@ -72,7 +72,6 @@
     <div class="hero-body content">
       <figure class="plate">
         <a href="assets/framework.webp"><img src="assets/framework.webp" width="1800" height="766" alt="OpenQlaw uses a general vision-language orchestrator, the QuPAINT material expert, and deterministic scientific tools."></a>
-        <figcaption>QuPAINT supplies flake observations, and OpenQlaw uses scientific tools to answer follow-up questions about those observations.</figcaption>
       </figure>
     </div>
   </div>
@@ -92,27 +91,35 @@
   </div>
 </section>
 
+<section class="section" id="method" aria-labelledby="method-title">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3" id="method-title">OpenQlaw Overview</h2>
+    <p>QuPAINT identifies candidate flakes and their layer classes. OpenQlaw ties the returned observations to the source image and uses that record for counting, selection, and calibrated measurements.</p>
+    <figure class="plate">
+      <a href="assets/qupaint-analysis.webp"><img src="assets/qupaint-analysis.webp" width="1720" height="592" loading="lazy" alt="An input micrograph, QuPAINT’s response to a monolayer query, and the resulting candidate annotations."></a>
+    </figure>
+  </div>
+</section>
 <section class="section" id="results" aria-labelledby="results-title">
   <div class="container is-max-desktop content">
     <h2 class="title is-3" id="results-title">Results</h2>
+    <p>In matched replay on 228 reviewed images, OpenQlaw counted the selected record exactly in all 684 trials. The raw-text and structured-record baselines matched the record count in 40% and 42% of trials, respectively.</p>
     <figure class="plate">
       <a href="assets/counting-by-record-size.webp"><img src="assets/counting-by-record-size.webp" width="1800" height="1038" loading="lazy" alt="Exact counting falls as records get longer in raw and structured replay, while State-Grounded OpenQlaw stays at 100 percent across record sizes."></a>
-      <figcaption>Matched replay on 228 reviewed images. State-Grounded OpenQlaw counted the selected record exactly in 684 of 684 trials.</figcaption>
     </figure>
     <h3 class="title is-5" id="live-evaluation">Live Tool Use</h3>
     <div class="table-wrap" id="result-table" tabindex="0" role="region" aria-labelledby="live-evaluation">
       <table class="table is-fullwidth">
         <caption>Results on the 20-image pilot, with 60 trials per variant.</caption>
-        <thead><tr><th scope="col">Variant</th><th scope="col">Tool used</th><th scope="col">Intended scope</th><th scope="col">Refusals honored</th></tr></thead>
+        <thead><tr><th scope="col">Variant</th><th scope="col">Tool used</th><th scope="col">Scope (proposals / conclusion)</th><th scope="col">Intended scope</th><th scope="col">Refusals honored</th></tr></thead>
         <tbody>
-          <tr><th scope="row">A · Standard policy</th><td>60/60</td><td>48/60</td><td>2/2</td></tr>
-          <tr><th scope="row">B · Explicit tool instruction</th><td>58/60</td><td>49/60</td><td>1/1</td></tr>
+          <tr><th scope="row">A · Standard policy</th><td>60/60</td><td>48 / 12</td><td>48/60</td><td>2/2</td></tr>
+          <tr><th scope="row">B · Explicit tool instruction</th><td>58/60</td><td>49 / 9</td><td>49/60</td><td>1/1</td></tr>
         </tbody>
       </table>
     </div>
     <figure class="plate">
       <a href="assets/inspection.webp"><img src="assets/inspection.webp" width="1800" height="1295" loading="lazy" alt="Two panels from the paper show a user selecting a flake and requesting its calibrated bounding-box measurement."></a>
-      <figcaption>OpenQlaw uses the user-provided calibration to compute the selected candidate’s bounding-box area.</figcaption>
     </figure>
   </div>
 </section>
@@ -124,41 +131,73 @@
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/sankalp.webp" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://www.sankalppandey.tech/">Sankalp Pandey</a></h3>
         <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://www.sankalppandey.tech/" title="Sankalp Pandey: Website" aria-label="Sankalp Pandey: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/citations?user=ax7YxjwAAAAJ&amp;hl=en" title="Sankalp Pandey: Google Scholar" aria-label="Sankalp Pandey: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
       <article class="column is-4-tablet has-text-centered">
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../OpenQlaw/static/images/team/thanhdattruong.jpeg" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://truongthanhdat.github.io/">Thanh-Dat Truong</a></h3>
         <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://truongthanhdat.github.io/" title="Thanh-Dat Truong: Website" aria-label="Thanh-Dat Truong: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/citations?user=qrmxykkAAAAJ&amp;hl=en" title="Thanh-Dat Truong: Google Scholar" aria-label="Thanh-Dat Truong: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
       <article class="column is-4-tablet has-text-centered">
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../OpenQlaw/static/images/team/xuanbacnguyen.webp" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://ngxbac.github.io/">Xuan-Bac Nguyen</a></h3>
         <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://ngxbac.github.io/" title="Xuan-Bac Nguyen: Website" aria-label="Xuan-Bac Nguyen: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/citations?user=UUPllH4AAAAJ&amp;hl=en" title="Xuan-Bac Nguyen: Google Scholar" aria-label="Xuan-Bac Nguyen: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
       <article class="column is-4-tablet has-text-centered">
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../OpenQlaw/static/images/team/hoangquannguyen.jpeg" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://nhquanqt.github.io/">Hoang-Quan Nguyen</a></h3>
         <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://nhquanqt.github.io/" title="Hoang-Quan Nguyen: Website" aria-label="Hoang-Quan Nguyen: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/citations?user=J414r4kAAAAJ&amp;hl=en" title="Hoang-Quan Nguyen: Google Scholar" aria-label="Hoang-Quan Nguyen: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
       <article class="column is-4-tablet has-text-centered">
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../OpenQlaw/static/images/team/timfaltermeier.webp" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://www.boryslab.com/people-1">Tim Faltermeier</a></h3>
         <p class="is-size-7 has-text-grey">University of Utah</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://www.boryslab.com/people-1" title="Tim Faltermeier: Website" aria-label="Tim Faltermeier: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/scholar?q=author%3A%22Tim+Faltermeier%22" title="Tim Faltermeier: Google Scholar" aria-label="Tim Faltermeier: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
       <article class="column is-4-tablet has-text-centered">
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/nicholasborys.webp" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://www.boryslab.com/people-1">Nicholas Borys</a></h3>
         <p class="is-size-7 has-text-grey">University of Utah</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://www.boryslab.com/people-1" title="Nicholas Borys: Website" aria-label="Nicholas Borys: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/citations?user=AA4JNhMAAAAJ&amp;hl=en" title="Nicholas Borys: Google Scholar" aria-label="Nicholas Borys: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
       <article class="column is-4-tablet has-text-centered">
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/hughchurchill.webp" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://physics.uark.edu/directory/index/uid/hchurch/name/Hugh+Churchill/">Hugh Churchill</a></h3>
         <p class="is-size-7 has-text-grey">Department of Physics, University of Arkansas</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://physics.uark.edu/directory/index/uid/hchurch/name/Hugh+Churchill/" title="Hugh Churchill: Website" aria-label="Hugh Churchill: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/citations?user=mTz6GK0AAAAJ&amp;hl=en" title="Hugh Churchill: Google Scholar" aria-label="Hugh Churchill: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
       <article class="column is-4-tablet has-text-centered">
         <figure class="image is-128x128 team-photo"><img class="is-rounded" src="../DiPACT/assets/team/khoaluu.webp" width="128" height="128" loading="lazy" alt=""></figure>
         <h3 class="title is-5 mt-4 mb-1"><a href="https://engineering.uark.edu/electrical-engineering-computer-science/electrical-engineering-faculty/uid/khoaluu/name/Khoa+Luu/">Khoa Luu</a></h3>
         <p class="is-size-7 has-text-grey">Quantum AI Lab, University of Arkansas</p>
+        <div class="is-flex is-justify-content-center mt-2 team-links">
+          <a class="icon has-text-dark" href="https://engineering.uark.edu/electrical-engineering-computer-science/electrical-engineering-faculty/uid/khoaluu/name/Khoa+Luu/" title="Khoa Luu: Website" aria-label="Khoa Luu: Website"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+          <a class="icon has-text-dark" href="https://scholar.google.com/citations?user=JPAl8-gAAAAJ&amp;hl=en" title="Khoa Luu: Google Scholar" aria-label="Khoa Luu: Google Scholar"><img src="../DiPACT/assets/google-scholar.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+        </div>
       </article>
     </div>
   </div>
@@ -166,8 +205,6 @@
 <section class="section" id="publications" aria-labelledby="publications-title">
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered mb-5" id="publications-title">Publications</h2>
-      <details class="paper-publications">
-        <summary>Papers, patents, and baseline detectors</summary>
 
       <div class="content has-text-justified">
         <h3 class="title is-4">Baseline Quantum Materials - AI Detectors</h3>
@@ -200,7 +237,7 @@
         <p>
           Sankalp Pandey, Thanh-Dat Truong, Xuan-Bac Nguyen, Hoang-Quan Nguyen, Tim Faltermeier, Nicholas Borys, Hugh Churchill, Khoa Luu.
           <a href="https://arxiv.org/abs/2603.17043" target="_blank" rel="noopener noreferrer"><strong>OpenQlaw: An Agentic AI Assistant for Analysis of 2D Quantum Materials.</strong></a>
-          arXiv preprint, 2026.
+          SoICT 2026 (oral presentation).
         </p>
 
         <p>
@@ -304,7 +341,6 @@
 
       </div>
 
-      </details>
     </div>
   </section>
 <section class="section" id="acknowledgements" aria-labelledby="acknowledgements-title">
