@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CLIFF learns to identify the material and thickness of microscopy flake crops as new materials are introduced.">
+  <title>CLIFF: Continual Learning for Incremental Flake Features in 2D Material Identification</title>
+  <link rel="stylesheet" href="../DiPACT/static/css/bulma.min.css">
+  <link rel="stylesheet" href="../research-paper.css">
+</head>
+<body class="paper-project">
+  <main>
+    <header class="project-header has-text-centered">
+      <div class="container is-max-desktop">
+        <h1 class="title publication-title">CLIFF: Continual Learning for Incremental Flake Features in 2D Material Identification</h1>
+        <p class="authors"><span>Sankalp Pandey<sup>1</sup>,</span> <span>Xuan Bac Nguyen<sup>1</sup>,</span> <span>Nicholas Borys<sup>2</sup>,</span> <span>Hugh Churchill<sup>3</sup>,</span> <span>Khoa Luu<sup>1</sup></span></p>
+        <p class="affiliations"><span><sup>1</sup> Quantum AI Lab, University of Arkansas</span><span><sup>2</sup> University of Utah</span><span><sup>3</sup> Department of Physics, University of Arkansas</span></p>
+        <nav class="publication-links" aria-label="Paper links">
+          <a class="button is-dark is-rounded" href="https://arxiv.org/pdf/2508.17261v4">Paper</a>
+          <a class="button is-dark is-rounded" href="https://arxiv.org/abs/2508.17261">arXiv</a>
+          <a class="button is-dark is-rounded" href="https://github.com/uark-cviu/quantumflake">Code</a>
+          <a class="button is-dark is-rounded" href="#BibTeX">BibTeX</a>
+        </nav>
+        <p class="summary">Learn new materials from microscopy crops while retaining the ability to identify earlier materials and their layer classes.</p>
+      </div>
+    </header>
+
+    <section class="section band" id="method" aria-labelledby="method-title">
+      <div class="container is-max-desktop">
+        <div class="content">
+          <h2 id="method-title" class="title is-3">Continual flake classification</h2>
+          <p>CLIFF starts with a visual backbone and classification head trained on a reference material. For each new material, it learns a prompt pool, a material embedding, and a head that adjusts the reference scores. Memory replay and distillation help preserve recognition of earlier materials. At inference, the model predicts both material and thickness from the crop.</p>
+        </div>
+        <figure class="project-figure">
+          <a href="assets/architecture.webp"><img src="assets/architecture.webp" width="1720" height="1215" alt="CLIFF architecture showing a frozen vision backbone, a material-specific prompt pool and classifier, and distillation from a frozen teacher."></a>
+          <figcaption>CLIFF adapts its predictions to each incoming material while keeping the reference backbone frozen.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="container is-max-desktop">
+        <div class="content">
+          <h2 id="results-title" class="title is-3">Material-incremental results</h2>
+          <p>The benchmark introduces BN, graphene, MoS<sub>2</sub>, and WTe<sub>2</sub> in sequence. After each stage, the evaluation covers every material seen so far.</p>
+        </div>
+        <div class="table-container">
+          <table class="table is-fullwidth">
+            <caption>Held-out crops. Mean ± sample standard deviation over three training seeds.</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Mean stage accuracy (%)</th><th scope="col">Final accuracy (%)</th><th scope="col">Average forgetting (pp)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Naive fine-tuning</th><td>45.86 ± 0.45</td><td>22.08 ± 0.31</td><td>83.62 ± 1.05</td></tr>
+              <tr><th scope="row">Learning to Prompt</th><td>41.38 ± 5.56</td><td>18.00 ± 1.43</td><td>57.39 ± 11.08</td></tr>
+              <tr class="highlight"><th scope="row">CLIFF</th><td><strong>73.75 ± 2.55</strong></td><td><strong>58.60 ± 2.65</strong></td><td><strong>24.74 ± 1.73</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="project-figure">
+          <a href="assets/held-out-examples.webp"><img src="assets/held-out-examples.webp" width="1720" height="680" loading="lazy" alt="Four source micrographs, the model's input crops, and material and thickness predictions from naive fine-tuning, Learning to Prompt, and CLIFF."></a>
+          <figcaption>Selected held-out crops where CLIFF identifies both material and thickness after the final stage.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="BibTeX" aria-labelledby="bibtex-title">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3" id="bibtex-title">BibTeX</h2>
+    <pre><code>@misc{pandey2025cliff,
+  title={{CLIFF}: Continual Learning for Incremental Flake Features in {2D} Material
+         Identification},
+  author={Pandey, Sankalp and Nguyen, Xuan Bac and Borys, Nicholas and Churchill,
+          Hugh and Luu, Khoa},
+  year={2025},
+  eprint={2508.17261},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2508.17261}
+}</code></pre>
+  </div>
+</section>
+  </main>
+  <footer class="footer"><div class="container has-text-centered"><a href="https://uark-cviu.github.io/">CVIU Lab, University of Arkansas</a></div></footer>
+</body>
+</html>

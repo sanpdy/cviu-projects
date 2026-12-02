@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpenQlaw-v2 uses one QuPAINT checkpoint for material characterization, tool use, and multi-turn microscopy inspection.">
+  <title>OpenQlaw-v2: A Unified Agentic AI Assistant for Analysis of 2D Quantum Materials</title>
+  <link rel="stylesheet" href="../DiPACT/static/css/bulma.min.css">
+  <link rel="stylesheet" href="../research-paper.css">
+</head>
+<body class="paper-project">
+  <main>
+    <header class="project-header has-text-centered">
+      <div class="container is-max-desktop">
+        <h1 class="title publication-title">OpenQlaw-v2: A Unified Agentic AI Assistant for Analysis of 2D Quantum Materials</h1>
+        <p class="authors"><span>Sankalp Pandey,</span> <span>Thanh-Dat Truong,</span> <span>Tim Faltermeier,</span> <span>Nicholas Borys,</span> <span>Hugh Churchill,</span> <span>Khoa Luu</span></p>
+        <p class="affiliations"><span>University of Arkansas</span><span>Montana State University</span><span>University of Utah</span><span>MonArk NSF Quantum Foundry</span></p>
+        <nav class="publication-links" aria-label="Paper links">
+          <a class="button is-dark is-rounded" href="https://arxiv.org/pdf/2611.41425v2">Paper</a>
+          <a class="button is-dark is-rounded" href="https://arxiv.org/abs/2611.41425">arXiv</a>
+          <a class="button is-dark is-rounded" href="#BibTeX">BibTeX</a>
+          <a class="button is-light is-rounded" href="../OpenQlaw/">Original OpenQlaw</a>
+        </nav>
+        <p class="summary">One QuPAINT checkpoint both characterizes flakes and coordinates scientific tools across follow-up questions.</p>
+      </div>
+    </header>
+
+    <section class="section band" id="method" aria-labelledby="method-title">
+      <div class="container is-max-desktop">
+        <div class="content">
+          <h2 id="method-title" class="title is-3">One checkpoint, two modes</h2>
+          <p>OpenQlaw-v2 enables a trained language adapter for planning and tool calls. It disables the adapter for image analysis, which uses the original QuPAINT model. Image-specific records keep the candidate identities and calibration available for follow-up requests, and deterministic tools handle counting, ranking, bounding-box measurements, and annotations.</p>
+        </div>
+        <figure class="project-figure">
+          <a href="assets/architecture.webp"><img src="assets/architecture.webp" width="1720" height="1000" alt="OpenQlaw-v2 architecture with an adapter-enabled reasoning mode, an adapter-disabled material analysis mode, scientific tools, and persistent inspection records."></a>
+          <figcaption>The reasoning and image analysis modes share the same checkpoint and use a common inspection record.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="container is-max-desktop">
+        <div class="content">
+          <h2 id="results-title" class="title is-3">Inspection performance</h2>
+          <p>The unified system uses 8.89 GiB of resident GPU memory in the tested deployment, compared with 29.59 GiB for the two-model system. The two-model system completes more of the end-to-end image workflows.</p>
+        </div>
+        <div class="table-container">
+          <table class="table is-fullwidth">
+            <caption>Task success uses 60 record-based episodes. Each image workflow requires completing all five requests.</caption>
+            <thead><tr><th scope="col">Configuration</th><th scope="col">Strict task</th><th scope="col">Refusal-aware task</th><th scope="col">Image workflow</th><th scope="col">Resident GPU</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Unadapted QuPAINT</th><td>24/60</td><td>24/60</td><td>0/12</td><td>8.87 GiB</td></tr>
+              <tr><th scope="row">Qwen3-VL-32B + QuPAINT</th><td>54/60</td><td>54/60</td><td>12/12</td><td>29.59 GiB</td></tr>
+              <tr class="highlight"><th scope="row">OpenQlaw-v2</th><td>48/60</td><td>54/60</td><td>10/12</td><td>8.89 GiB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="project-figure">
+          <a href="assets/inspection.webp"><img src="assets/inspection.webp" width="1720" height="833" loading="lazy" alt="Recorded OpenQlaw-v2 conversation showing candidate counting, ranking, visual annotation, and a calibrated bounding-box area measurement."></a>
+          <figcaption>A recorded inspection starts with candidate counting and ends with a calibrated measurement of the selected flake.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="BibTeX" aria-labelledby="bibtex-title">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3" id="bibtex-title">BibTeX</h2>
+    <pre><code>@misc{pandey2026openqlawv2,
+  title={{OpenQlaw-v2}: A Unified Agentic AI Assistant for Analysis of {2D} Quantum
+         Materials},
+  author={Pandey, Sankalp and Truong, Thanh-Dat and Faltermeier, Tim and Borys,
+          Nicholas and Churchill, Hugh and Luu, Khoa},
+  year={2026},
+  eprint={2611.41425},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2611.41425}
+}</code></pre>
+  </div>
+</section>
+  </main>
+  <footer class="footer"><div class="container has-text-centered"><a href="https://uark-cviu.github.io/">CVIU Lab, University of Arkansas</a></div></footer>
+</body>
+</html>

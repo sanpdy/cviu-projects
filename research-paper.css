@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light;
+  --ink: #182632;
+  --muted: #4c5b67;
+  --line: #dce5ec;
+  --accent: #245978;
+  --surface: #f4f8fa;
+}
+
+body.paper-project { color: var(--ink); font-family: "Noto Sans", Arial, sans-serif; }
+.paper-project .title { color: var(--ink); }
+.paper-project .project-header { padding: clamp(2.25rem, 5vw, 4rem) 1.25rem 1.5rem; }
+.paper-project .publication-title { max-width: 940px; margin-inline: auto; font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.17; }
+.paper-project .authors { color: var(--accent); font-size: 1.125rem; line-height: 1.75; }
+.paper-project .affiliations { color: var(--muted); font-size: .925rem; }
+.paper-project .authors span, .paper-project .affiliations span { display: inline-block; }
+.paper-project .affiliations span + span { margin-inline-start: .75rem; }
+.paper-project .publication-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; margin: 1.4rem 0 1rem; }
+.paper-project .summary { margin: 1.25rem auto .75rem; max-width: 720px; color: var(--muted); font-size: 1.1rem; }
+.paper-project .project-figure { margin: 1rem auto 0; max-width: 920px; }
+.paper-project .project-figure img { display: block; height: auto; width: 100%; border: 1px solid var(--line); border-radius: .65rem; background: white; }
+.paper-project .project-figure figcaption { margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+.paper-project .band { background: var(--surface); border-block: 1px solid var(--line); }
+.paper-project .content > p { line-height: 1.68; }
+.paper-project .table caption { text-align: left; padding: .35rem 0 .65rem; color: var(--muted); }
+.paper-project .table th, .paper-project .table td { vertical-align: middle; }
+.paper-project .table tbody tr.highlight td, .paper-project .table tbody tr.highlight th { background: #edf5f8; }
+.paper-project .table td:not(:first-child) { white-space: nowrap; }
+.paper-project pre { border: 1px solid var(--line); border-radius: .65rem; overflow-x: auto; }
+.paper-project .footer { padding: 2.25rem 1rem; }
+.paper-project .footer a { color: var(--accent); }
+@media (max-width: 640px) {
+  .paper-project .section { padding-inline: 1.15rem; }
+  .paper-project .affiliations span { display: block; }
+  .paper-project .affiliations span + span { margin-inline-start: 0; }
+}
