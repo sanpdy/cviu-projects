@@ -93,11 +93,19 @@
 
 <section class="section" id="method" aria-labelledby="method-title">
   <div class="container is-max-desktop content">
-    <h2 class="title is-3" id="method-title">OpenQlaw Overview</h2>
-    <p>QuPAINT identifies candidate flakes and their layer classes. OpenQlaw ties the returned observations to the source image and uses that record for counting, selection, and calibrated measurements.</p>
+    <h2 class="title is-3" id="method-title">Overview</h2>
+    <p>A vision-language orchestrator sends the micrograph and the material query to QuPAINT. OpenQlaw validates the returned boxes and stores them in a record tied to the source image and expert response. The record tracks both the full proposal list and the boxes in QuPAINT’s final answer.</p>
     <figure class="plate">
       <a href="assets/qupaint-analysis.webp"><img src="assets/qupaint-analysis.webp" width="1720" height="592" loading="lazy" alt="An input micrograph, QuPAINT’s response to a monolayer query, and the resulting candidate annotations."></a>
     </figure>
+    <p>Follow-up requests operate on the selected record. Tools count, filter, rank, or draw the candidates. Physical measurements require calibration for the same image.</p>
+  </div>
+</section>
+<section class="section" id="evaluation" aria-labelledby="evaluation-title">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3" id="evaluation-title">Evaluation Setup</h2>
+    <p><strong>Controlled replay.</strong> Three counting methods receive the same candidate lists from 228 reviewed micrographs. The comparison isolates errors in counting from differences in the flakes QuPAINT detects.</p>
+    <p><strong>Live pilot.</strong> A separate set of 20 WSe<sub>2</sub> micrographs tests whether the agent calls the tool, selects the intended record scope, and handles requests with missing information.</p>
   </div>
 </section>
 <section class="section" id="results" aria-labelledby="results-title">
@@ -107,14 +115,34 @@
     <figure class="plate">
       <a href="assets/counting-by-record-size.webp"><img src="assets/counting-by-record-size.webp" width="1800" height="1038" loading="lazy" alt="Exact counting falls as records get longer in raw and structured replay, while State-Grounded OpenQlaw stays at 100 percent across record sizes."></a>
     </figure>
+    <div class="columns is-variable is-3" aria-label="Compare counting methods from the matched replay experiment">
+      <div class="column">
+        <details class="box">
+          <summary><strong>Raw text</strong> · 40% exact</summary>
+          <p class="mt-2">The agent counts from QuPAINT’s free-form response.</p>
+        </details>
+      </div>
+      <div class="column">
+        <details class="box">
+          <summary><strong>Structured record</strong> · 42% exact</summary>
+          <p class="mt-2">The agent counts from the same observations in a validated record.</p>
+        </details>
+      </div>
+      <div class="column">
+        <details class="box">
+          <summary><strong>Count tool</strong> · 684/684 exact</summary>
+          <p class="mt-2">A deterministic tool counts the observations in the selected record.</p>
+        </details>
+      </div>
+    </div>
     <h3 class="title is-5" id="live-evaluation">Live Tool Use</h3>
     <div class="table-wrap" id="result-table" tabindex="0" role="region" aria-labelledby="live-evaluation">
       <table class="table is-fullwidth">
         <caption>Results on the 20-image pilot, with 60 trials per variant.</caption>
         <thead><tr><th scope="col">Variant</th><th scope="col">Tool used</th><th scope="col">Scope (proposals / conclusion)</th><th scope="col">Intended scope</th><th scope="col">Refusals honored</th></tr></thead>
         <tbody>
-          <tr><th scope="row">A · Standard policy</th><td>60/60</td><td>48 / 12</td><td>48/60</td><td>2/2</td></tr>
-          <tr><th scope="row">B · Explicit tool instruction</th><td>58/60</td><td>49 / 9</td><td>49/60</td><td>1/1</td></tr>
+          <tr><th scope="row">Standard policy</th><td>60/60</td><td>48 / 12</td><td>48/60</td><td>2/2</td></tr>
+          <tr><th scope="row">Explicit tool instruction</th><td>58/60</td><td>49 / 9</td><td>49/60</td><td>1/1</td></tr>
         </tbody>
       </table>
     </div>

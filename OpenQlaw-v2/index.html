@@ -10,7 +10,9 @@
   <link rel="stylesheet" href="../DiPACT/static/css/index.css">
   <link rel="stylesheet" href="../DiPACT/site.css">
   <link rel="stylesheet" href="../research-paper.css">
+  <link rel="stylesheet" href="adapter-walkthrough.css">
   <script defer src="../research-navigation.js"></script>
+  <script defer src="adapter-replay.js"></script>
 </head>
 <body>
 <nav class="navbar" aria-label="Main navigation">
@@ -69,8 +71,8 @@
   <div class="container is-max-desktop">
     <div class="hero-body content">
       <figure class="plate">
-        <a href="assets/inspection.webp"><img src="assets/inspection.webp" width="1720" height="833" alt="Recorded OpenQlaw-v2 conversation showing candidate counting, ranking, annotation, and calibrated bounding-box measurement."></a>
-        <figcaption>OpenQlaw-v2 retains the candidate list and calibration for follow-up inspection requests.</figcaption>
+        <a href="assets/architecture.webp"><img src="assets/architecture.webp" width="2000" height="1162" alt="OpenQlaw-v2 overview. A single QuPAINT checkpoint alternates between adapter-enabled agent reasoning and adapter-disabled material analysis, with access to scientific tools and persistent inspection records."></a>
+
       </figure>
     </div>
   </div>
@@ -91,17 +93,112 @@
 </section>
 <section class="section" id="method" aria-labelledby="method-title">
   <div class="container is-max-desktop content">
-    <h2 class="title is-3" id="method-title">OpenQlaw-v2 Overview</h2>
-    <p>One QuPAINT checkpoint serves both roles. The adapter is enabled for reasoning and tool calls, and disabled for the original image-analysis path.</p>
+    <h2 class="title is-3" id="method-title">Overview</h2>
+    <p>OpenQlaw-v2 uses one QuPAINT checkpoint for microscopy analysis and tool use. The chat replays the recorded conversation with a summary of each tool call.</p>
+    <section class="adapter-replay" aria-label="Recorded microscopy chat replay">
+      <header class="replay-header">
+        <strong>OpenQlaw-v2</strong>
+        <span class="replay-mode" data-replay-mode role="status" hidden>Adapter on (Agent)</span>
+      </header>
+      <div class="replay-tabs" data-replay-tabs role="group" aria-label="Jump to a chat step" hidden>
+        <button type="button" aria-controls="inspection-chat">Analyze and count</button>
+        <button type="button" aria-controls="inspection-chat">Rank</button>
+        <button type="button" aria-controls="inspection-chat">Annotate largest</button>
+        <button type="button" aria-controls="inspection-chat">Measure area</button>
+      </div>
+      <div class="replay-thread" id="inspection-chat" role="region" tabindex="0" aria-label="Inspection conversation">
+        <div class="replay-user" data-turn="0">
+          <a class="replay-image replay-micrograph" href="assets/inspection.webp" aria-label="View the original microscopy image in the paper figure"></a>
+          <p>Inspect this image and count the monolayer candidates.</p>
+        </div>
+        <div class="replay-operation" data-turn="0" aria-label="Image analysis tool call">
+          <div class="replay-operation-heading">
+            <div class="replay-tool"><span>Tool call</span> Analyze image</div>
+            <span class="replay-mode is-off">Adapter off (Image analysis)</span>
+          </div>
+          <p>Locate monolayer candidates in the uploaded micrograph</p>
+          <div class="replay-tool-output">
+            <div class="replay-tool"><span>Tool result</span> Image record</div>
+            <p>Selected candidate boxes saved to this image.</p>
+            <a class="replay-image replay-candidates" href="assets/inspection.webp" aria-label="Two boxed candidates. Open the paper’s inspection figure.">
+              <span class="replay-candidate-box replay-candidate-small" aria-hidden="true"><span>1</span></span>
+              <span class="replay-candidate-box replay-candidate-large" aria-hidden="true"><span>2</span></span>
+            </a>
+          </div>
+        </div>
+        <div class="replay-operation" data-turn="0" aria-label="Count tool call and result">
+          <div class="replay-tool"><span>Tool call</span> Count</div>
+          <p>Count the candidates in the conclusion</p>
+          <div class="replay-tool-output"><div class="replay-tool"><span>Tool result</span> 2 selected candidates</div></div>
+        </div>
+        <div class="replay-assistant" data-turn="0">
+          <strong>OpenQlaw-v2</strong>
+          <p>The conclusion contains <b>2 selected candidates.</b></p>
+        </div>
+        <div class="replay-user" data-turn="1"><p>Now rank the selected candidates by bounding-box area.</p></div>
+        <div class="replay-operation" data-turn="1" aria-label="Rank tool call and result">
+          <div class="replay-tool"><span>Tool call</span> Rank</div>
+          <p>Rank the selected candidates by bounding-box area</p>
+          <div class="replay-tool-output"><div class="replay-tool"><span>Tool result</span> Flake 2, then Flake 1</div></div>
+        </div>
+        <div class="replay-assistant" data-turn="1">
+          <strong>OpenQlaw-v2</strong>
+          <p>Largest first.</p>
+          <table class="replay-ranking">
+            <thead><tr><th scope="col">Candidate</th><th scope="col">Box area (px²)</th></tr></thead>
+            <tbody><tr><th scope="row">Flake 2</th><td>3.685 × 10⁴</td></tr><tr><th scope="row">Flake 1</th><td>4,793</td></tr></tbody>
+          </table>
+        </div>
+        <div class="replay-user" data-turn="2"><p>Show the largest selected candidate on the same image.</p></div>
+        <div class="replay-operation" data-turn="2" aria-label="Annotate tool call and result">
+          <div class="replay-tool"><span>Tool call</span> Annotate</div>
+          <p>Outline Flake 2 on the source micrograph</p>
+          <div class="replay-tool-output"><div class="replay-tool"><span>Tool result</span> Micrograph with Flake 2 outlined</div></div>
+        </div>
+        <div class="replay-assistant" data-turn="2">
+          <strong>OpenQlaw-v2</strong>
+          <p>Annotated selection</p>
+          <a class="replay-image replay-selection" href="assets/inspection.webp" aria-label="View the annotation of flake 2 in the paper figure"></a>
+        </div>
+        <div class="replay-user" data-turn="3"><p>The scale is <b>5 nm per pixel.</b> What is the physical bounding-box area of the largest candidate?</p></div>
+        <div class="replay-operation" data-turn="3" aria-label="Measure tool call and result">
+          <div class="replay-tool"><span>Tool call</span> Measure</div>
+          <p>Measure Flake 2 at 5 nm per pixel</p>
+          <div class="replay-tool-output">
+            <div class="replay-tool"><span>Tool result</span> 0.9213 μm² bounding-box area</div>
+            <p>36,850 px² × (0.005 μm/px)² ≈ 0.9213 μm²</p>
+          </div>
+        </div>
+        <div class="replay-assistant" data-turn="3">
+          <strong>OpenQlaw-v2</strong>
+          <p>The bounding-box area of flake 2 is <b>0.9213 μm².</b></p>
+        </div>
+      </div>
+      <footer class="replay-footer" data-replay-controls hidden>
+        <div class="replay-controls">
+          <button type="button" data-replay-back aria-controls="inspection-chat">Back</button>
+          <span data-replay-progress role="status"></span>
+          <button type="button" data-replay-next aria-controls="inspection-chat">Next</button>
+        </div>
+      </footer>
+    </section>
+    <h3 class="title is-5">Full Inspection Conversation</h3>
     <figure class="plate">
-      <a href="assets/architecture.webp"><img src="assets/architecture.webp" width="1720" height="1000" loading="lazy" alt="One QuPAINT checkpoint with adapter-enabled reasoning and adapter-disabled image analysis, connected to scientific tools and persistent inspection context."></a>
+      <a href="assets/inspection.webp"><img src="assets/inspection.webp" width="1720" height="833" loading="lazy" alt="Recorded OpenQlaw-v2 conversation showing candidate counting, ranking, annotation, and calibrated bounding-box measurement."></a>
     </figure>
+  </div>
+</section>
+<section class="section" id="evaluation" aria-labelledby="evaluation-title">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3" id="evaluation-title">Evaluation Setup</h2>
+    <p><strong>Tool use.</strong> Sixty episodes from six held-out synthetic scenes test task execution and responses to requests with missing information. Refusal-aware scoring also credits a direct clarification that identifies what is missing.</p>
+    <p><strong>Microscopy workflows.</strong> The image evaluation includes 24 unseen micrographs. The workflow score in the table counts how many of the 12 monolayer graphite images complete all five inspection requests.</p>
   </div>
 </section>
 <section class="section" id="results" aria-labelledby="results-title">
   <div class="container is-max-desktop content">
-    <h2 class="title is-3" id="results-title">Inspection Performance</h2>
-    <p>OpenQlaw-v2 uses 8.89 GiB of resident GPU memory, compared with 29.59 GiB in the tested two-model deployment. The two-model system completes more full image workflows.</p>
+    <h2 class="title is-3" id="results-title">Results</h2>
+    <p>OpenQlaw-v2 matches the two-model system on refusal-aware task success (54/60) with about 70% less resident GPU memory. It completes 10 of 12 full workflows, compared with 12 of 12 for the two-model system.</p>
     <div class="table-wrap" id="result-table" tabindex="0" role="region" aria-labelledby="results-title">
       <table class="table is-fullwidth">
       <caption>Task success uses 60 record-based episodes. Each image workflow requires completing all five requests.</caption>
@@ -152,6 +249,147 @@
     </div>
   </div>
 </section>
+<section class="section" id="publications" aria-labelledby="publications-title">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered mb-5" id="publications-title">Publications</h2>
+
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Baseline Quantum Materials - AI Detectors</h3>
+        <p>
+          Code and trained checkpoints for baseline 2D-material flake detectors (YOLO, DETR, ViTDet, etc.):
+          <a href="https://github.com/uark-cviu/quantumflake" target="_blank" rel="noopener noreferrer"><strong>github.com/uark-cviu/quantumflake</strong></a>
+        </p>
+      </div>
+
+      <div class="content has-text-justified mt-6">
+        <h3 class="title is-4">Patents</h3>
+
+        <p>
+          Khoa Luu, Xuan Bac Nguyen.
+          <a href="https://patents.google.com/patent/US20260057279A1/en" target="_blank" rel="noopener noreferrer"><strong>Utilizing a Loss
+              Function to Minimize Quantum Information Gap.</strong></a>
+          US Patent App. 19/305,026, 2026.
+        </p>
+
+        <p>
+          Khoa Luu, Xuan Bac Nguyen, Hugh Churchill.
+          <a href="https://patents.google.com/patent/US20240282086A1/en" target="_blank" rel="noopener noreferrer"><strong>Automatically Detecting
+              False Negative Objects in 2D Material Detection Data Sets.</strong></a>
+          US Patent App. 18/443,058, 2024.
+        </p>
+      </div>
+
+      <div class="content has-text-justified mt-6">
+        <h3 class="title is-4">Papers</h3>
+        <p>
+          Sankalp Pandey, Thanh-Dat Truong, Xuan-Bac Nguyen, Hoang-Quan Nguyen, Tim Faltermeier, Nicholas Borys, Hugh Churchill, Khoa Luu.
+          <a href="https://arxiv.org/abs/2603.17043" target="_blank" rel="noopener noreferrer"><strong>OpenQlaw: An Agentic AI Assistant for Analysis of 2D Quantum Materials.</strong></a>
+          SOICT 2026 (oral presentation).
+        </p>
+
+        <p>
+          Sankalp Pandey, Xuan-Bac Nguyen, Hoang-Quan Nguyen, Tim Faltermeier, Nicholas Borys, Hugh Churchill, Khoa Luu.
+          <a href="https://arxiv.org/abs/2609.12202" target="_blank" rel="noopener noreferrer"><strong>QuPAINT: Physics-Aware Multimodal Reasoning for Quantum Material Characterization.</strong></a>
+          arXiv preprint, 2026.
+        </p>
+
+        <p>
+          Van-Quang-Huy Nguyen, Hoang-Quan Nguyen, Samee U Khan, Ilya Safro, Khoa Luu.
+          <a href="https://arxiv.org/abs/2605.14001" target="_blank" rel="noopener noreferrer"><strong>QUACOD: Quantum Optimization via Coordinate
+              Descent for Scalable Drone Scheduling.</strong></a>
+          IEEE Quantum Week Conference, 2026.
+        </p>
+
+        <p>
+          Xuan Bac Nguyen, Hoang-Quan Nguyen, Sankalp Pandey, Tim Faltermeier, Nicholas Borys, Hugh Churchill, Khoa Luu.
+          <a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Nguyen_QuPAINT_Physics-Aware_Instruction_Tuning_Approach_to_Quantum_Material_Discovery_CVPRF_2026_paper.pdf"
+            target="_blank" rel="noopener noreferrer">
+            <strong>QuPAINT: Physics-Aware Instruction Tuning Approach to Quantum Material Discovery.</strong></a>
+          IEEE/CVF Conference on Computer Vision and Pattern Recognition, Findings Track, 2026.
+        </p>
+
+        <p>
+          James B. Holliday, Eneko Osaba, Khoa Luu.
+          <a href="https://arxiv.org/abs/2501.12652" target="_blank" rel="noopener noreferrer"><strong>An Advanced Hybrid Quantum Tabu Search
+              Approach to Vehicle Routing Problems.</strong></a>
+          Journal of Quantum Machine Intelligence, 2026.
+        </p>
+
+        <p>
+          Hoang-Quan Nguyen, Xuan-Bac Nguyen, Sankalp Pandey, Samee U. Khan, Ilya Safro, Khoa Luu.
+          <a href="https://ieeexplore.ieee.org/document/11250125" target="_blank" rel="noopener noreferrer"><strong>QMoE: A Quantum Mixture of
+              Experts Framework for Scalable Quantum Neural Networks.</strong></a>
+          IEEE Quantum Week Workshop, 2025.
+        </p>
+
+        <p>
+          Xuan Bac Nguyen, Benjamin Thompson, Hugh Churchill, Khoa Luu, Samee U. Khan.
+          <a href="https://arxiv.org/abs/2309.09907" target="_blank" rel="noopener noreferrer"><strong>Quantum Vision Clustering.</strong></a>
+          Discover Internet of Things, Springer, 2025.
+        </p>
+
+        <p>
+          James B. Holliday, Darren Blount, Hoang-Quan Nguyen, Samee U. Khan, Khoa Luu.
+          <a href="https://ieeexplore.ieee.org/document/11250175" target="_blank" rel="noopener noreferrer"><strong>QUADRO: A Hybrid Quantum
+              Optimization Framework for Drone Delivery.</strong></a>
+          IEEE Quantum Week Conference, 2025.
+        </p>
+
+        <p>
+          Sankalp Pandey, Xuan Bac Nguyen, Nicholas Borys, Hugh Churchill, Khoa Luu.
+          <a href="https://arxiv.org/abs/2508.17261" target="_blank" rel="noopener noreferrer"><strong>CLIFF: Continual Learning for Incremental
+              Flake Features in 2D Material Identification.</strong></a>
+          NeurIPS Workshop, 2025.
+        </p>
+
+        <p>
+          Hoang-Quan Nguyen, Xuan Bac Nguyen, Samuel Yen-Chi Chen, Hugh Churchill, Nicholas Borys, Samee U. Khan, Khoa
+          Luu.
+          <a href="https://link.springer.com/article/10.1007/s42484-025-00276-2"
+            target="_blank" rel="noopener noreferrer"><strong>Diffusion-Inspired Quantum Noise Mitigation in Parameterized Quantum
+              Circuits.</strong></a>
+          Journal of Quantum Machine Intelligence, Springer, 2025.
+        </p>
+
+        <p>
+          Xuan Bac Nguyen, Hoang-Quan Nguyen, Hugh Churchill, Samee U. Khan, Khoa Luu.
+          <a href="https://ieeexplore.ieee.org/document/10768223" target="_blank" rel="noopener noreferrer"><strong>Hierarchical Quantum Control
+              Gates for Functional MRI Understanding.</strong></a>
+          IEEE Workshop on Signal Processing Systems (SiPS), 2024.
+        </p>
+
+        <p>
+          Xuan Bac Nguyen, Hoang-Quan Nguyen, Hugh Churchill, Samee U. Khan, Khoa Luu.
+          <a href="https://link.springer.com/article/10.1007/s42484-024-00192-x" target="_blank" rel="noopener noreferrer"><strong>Quantum Visual
+              Feature Encoding Revisited.</strong></a>
+          Journal of Quantum Machine Intelligence, 2024.
+        </p>
+
+        <p>
+          Xuan Bac Nguyen, Hoang-Quan Nguyen, Samuel Yen-Chi Chen, Samee U. Khan, Hugh Churchill, Khoa Luu.
+          <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10821154" target="_blank" rel="noopener noreferrer"><strong>QClusformer: A
+              Quantum Transformer-based Framework for Unsupervised Visual Clustering.</strong></a>
+          IEEE Quantum Week Workshop, 2024.
+        </p>
+
+        <p>
+          James B. Holliday, B. Morgan, Hugh Churchill, Khoa Luu.
+          <a href="https://ieeexplore.ieee.org/document/10821160" target="_blank" rel="noopener noreferrer"><strong>Hybrid Quantum Tabu Search for
+              Solving the Vehicle Routing Problem.</strong></a>
+          IEEE Quantum Week Workshop, 2024.
+        </p>
+
+        <p>
+          Xuan Bac Nguyen, A. Bisht, B. Thompson, Hugh Churchill, Khoa Luu, Samee U. Khan.
+          <a href="https://ieeexplore.ieee.org/document/10684707" target="_blank" rel="noopener noreferrer"><strong>Two-dimensional quantum
+              material identification via self-attention and soft-labeling in deep learning.</strong></a>
+          IEEE Access, Vol. 12, 2024.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
 <section class="section" id="acknowledgements" aria-labelledby="acknowledgements-title">
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered mb-5" id="acknowledgements-title">Acknowledgements</h2>
